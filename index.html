@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>নামাজের সময়সূচী</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f1ea;--pn:#fff;--tx:#17201a;--mu:#5f6b62;--ac:#b45309;--hl:#fde7c2;--ln:#d8d4c6;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1511;--pn:#17201a;--tx:#eef2ec;--mu:#98a69b;--ac:#f5a524;--hl:#3a2b0c;--ln:#2a362d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1511;--pn:#17201a;--tx:#eef2ec;--mu:#98a69b;--ac:#f5a524;--hl:#3a2b0c;--ln:#2a362d;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;line-height:1.5}
+main{max-width:520px;margin:0 auto;padding:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+select{font:inherit;background:var(--pn);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:6px 10px}
+.date{color:var(--mu);font-size:14px;margin:6px 0 12px}
+.hero{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:18px;text-align:center}
+.hero small{color:var(--mu);font-size:15px}
+.hero h1{margin:2px 0;font-size:34px;font-weight:700}
+.clk{color:var(--mu);font-size:15px;font-variant-numeric:tabular-nums}
+.rw{position:relative;width:210px;margin:6px auto}
+.rt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 26px}
+.rt small{font-size:14px;line-height:1.3}
+.nx{margin-top:4px;font-size:15px}
+.cd{font-size:30px;font-weight:600;color:var(--ac);font-variant-numeric:tabular-nums;letter-spacing:1px}
+.sun{display:flex;justify-content:space-between;margin-top:10px;color:var(--mu);font-size:14px}
+.list{margin-top:12px;background:var(--pn);border:1px solid var(--ln);border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:12px 16px;border-top:1px solid var(--ln)}
+.row:first-child{border-top:0}
+.row.now{background:var(--hl);font-weight:600}
+.row .t{font-variant-numeric:tabular-nums}
+.row .t span{color:var(--mu);font-weight:400}
+.bell{border:0;background:none;font-size:20px;cursor:pointer;opacity:.35;padding:2px 6px}
+.bell.on{opacity:1}
+.bell:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.box{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:12px 14px}
+.box h2{font-size:15px;margin:0 0 6px}
+.box div{display:flex;justify-content:space-between;font-size:14px;padding:2px 0}
+.box .l{color:var(--mu)}
+.fb{margin-top:10px;border-radius:10px;padding:8px 12px;font-size:14px;background:var(--hl)}
+.fb.warn{background:#b3261e;color:#fff}
+.box .now{background:var(--hl);border-radius:6px;padding:2px 6px;margin:0 -6px;font-weight:600}
+.btn{font:inherit;background:var(--ac);color:var(--bg);border:0;border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600}.btn.big{width:70%;padding:22px;font-size:20px;border-radius:50px}.btn.alt{background:var(--ln);color:var(--tx)}.btn:focus-visible{outline:2px solid var(--tx);outline-offset:2px}
+.ar{display:flex!important;align-items:center;gap:10px;padding:4px 0}.ar span:first-child{flex:1}.ar button{width:34px;height:34px;border-radius:50%;border:1px solid var(--ln);background:none;color:var(--tx);font-size:18px;cursor:pointer}
+.note{color:var(--mu);font-size:12.5px;margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+ <div class="top">
+  <strong style="font-size:20px">নামাজের সময়সূচী</strong>
+  <select id="city" aria-label="শহর"></select>
+ </div>
+ <div class="date" id="date"></div>
+ <section class="hero">
+  <div class="clk" id="clk">–</div>
+  <div class="rw"><svg viewBox="0 0 120 120" width="210" height="210" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--ln)" stroke-width="7"/><circle id="ring" cx="60" cy="60" r="52" fill="none" stroke="var(--ac)" stroke-width="7" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/></svg><div class="rt"><div class="cd" id="cd">–</div><small id="cdl"></small></div></div>
+  <div class="nx">পরবর্তী আজান: <b id="next">–</b> <span id="nxt"></span></div>
+  <div class="fb" id="fb"></div>
+  <div class="sun"><span id="sr"></span><span id="ss"></span></div>
+ </section>
+ <section class="list" id="list"></section>
+ <div class="two">
+  <div class="box"><h2>সাহরি ও ইফতার</h2><div><span class="l">সাহরির শেষ</span><b id="sehri"></b></div><div><span class="l">ইফতার শুরু</span><b id="iftar"></b></div></div>
+  <div class="box"><h2>নিষিদ্ধ সময়</h2><div><span class="l">সকাল</span><b id="f1"></b></div><div><span class="l">দুপুর</span><b id="f2"></b></div><div><span class="l">সন্ধ্যা</span><b id="f3"></b></div></div>
+ </div>
+ <div class="box" style="margin-top:12px"><h2>📍 লোকেশন ও সময় সমন্বয়</h2><div style="justify-content:flex-start;gap:10px;align-items:center"><button class="btn" id="gps">আমার অবস্থান ব্যবহার করুন</button><span id="gpsmsg" class="l"></span></div><div id="adjw" style="display:block"></div></div>
+<div class="box" style="margin-top:12px"><h2>নফল নামাজ (প্রায়)</h2><div><span class="l">ইশরাক</span><b id="n1"></b></div><div><span class="l">চাশত</span><b id="n2"></b></div><div><span class="l">আওওাবিন</span><b id="n3"></b></div><div><span class="l">তাহাজ্জুদ</span><b id="n4"></b></div></div>
+<div class="box" style="margin-top:12px;text-align:center"><h2>ডিজিটাল তসবিহ</h2><div style="justify-content:center;font-size:48px;font-weight:600" id="tcv"></div><button class="btn big" id="tap">গণনা</button> <button class="btn alt" id="tr">শূন্য করুন</button></div>
+<div class="box" style="margin-top:12px;text-align:center"><h2>আজান</h2><button class="btn" onclick="beep()">▶ আজান শুনুন</button> <button class="btn alt" onclick="stopAz()">■ থামান</button></div>
+<p class="note">🔔 চালু করলে ওয়াক্ত হলে আজানের শব্দ বাজবে (পেজ খোলা থাকলে)। সময় হিসাব: করাচি পদ্ধতি, হানাফি আসর, ঢাকা সময়। স্থানীয় মসজিদের সময়ের সঙ্গে ১–২ মিনিট পার্থক্য হতে পারে।</p>
+</main>
+<script>
+const CITIES={ঢাকা:[23.81,90.41],চট্টগ্রাম:[22.36,91.78],কুমিল্লা:[23.46,91.18],সিলেট:[24.9,91.87],রাজশাহী:[24.37,88.6],খুলনা:[22.82,89.55],বরিশাল:[22.7,90.37],রংপুর:[25.74,89.25],ময়মনসিংহ:[24.75,90.4],ফেনী:[23.02,91.4],কক্সবাজার:[21.43,91.98]};
+const NAMES=['ফজর','যুহর','আসর','মাগরিব','ইশা'];
+const bn=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const rad=Math.PI/180,sin=x=>Math.sin(x*rad),cos=x=>Math.cos(x*rad),tan=x=>Math.tan(x*rad);
+const fix=(a,b)=>a-b*Math.floor(a/b);
+function times(d,lat,lng){const o=times0(d,lat,lng);[['fajr',0],['dhuhr',1],['asr',2],['sunset',3],['isha',4]].forEach(([k,i])=>o[k]+=adj[i]*6e4);return o}
+function times0(d,lat,lng){
+ const jd=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),12)/864e5+2440587.5,D=jd-2451545;
+ const g=fix(357.529+0.98560028*D,360),q=fix(280.459+0.98564736*D,360);
+ const L=fix(q+1.915*sin(g)+0.02*sin(2*g),360),e=23.439-3.6e-7*D;
+ const RA=fix(Math.atan2(cos(e)*sin(L),cos(L))/rad/15,24);
+ const eq=q/15-RA,dec=Math.asin(sin(e)*sin(L))/rad;
+ const noon=12+6-lng/15-eq;
+ const t=a=>Math.acos((-sin(a)-sin(lat)*sin(dec))/(cos(lat)*cos(dec)))/rad/15;
+ const asrA=-Math.atan(1/(2+tan(Math.abs(lat-dec))))/rad;
+ const h={fajr:noon-t(18),sunrise:noon-t(.833),dhuhr:noon+.0,asr:noon+t(asrA),sunset:noon+t(.833),isha:noon+t(18)};
+ const base=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();
+ const o={};for(const k in h)o[k]=base+Math.round(h[k]*36e5)-(new Date(base).getTimezoneOffset()+360)*6e4*-1*0-(0);
+ // convert Dhaka-hours to absolute time regardless of device zone
+ const dayDhaka=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-6*36e5;
+ for(const k in h)o[k]=dayDhaka+Math.round(h[k]*36e5);
+ return o;
+}
+const fmt=ms=>{const x=new Date(ms+6*36e5);let h=x.getUTCHours(),m=x.getUTCMinutes();const p=h>=12?'':'';h=h%12||12;return bn(h+':'+String(m).padStart(2,'0'))};
+const dur=s=>bn([Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(n=>String(n).padStart(2,'0')).join(':'));
+const store={get(k,f){try{const v=localStorage.getItem(k);return v==null?f:JSON.parse(v)}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let city=store.get('city','কুমিল্লা'),adhan=store.get('adhan',[true,true,true,true,true]),adj=store.get('adj',[0,0,0,0,0]),loc=store.get('loc',null),tc=store.get('tc',0),ac=null,fired={};
+const sel=document.getElementById('city');
+sel.innerHTML=Object.keys(CITIES).map(c=>`<option ${c==city?'selected':''}>${c}</option>`).join('');
+sel.onchange=()=>{city=sel.value;loc=null;store.set('loc',null);document.getElementById('gpsmsg').textContent='';render()};
+function beep0(){
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const n=ac.currentTime;
+ [523,659,784,659,880].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,n+i*.5);g.gain.exponentialRampToValueAtTime(.3,n+i*.5+.05);g.gain.exponentialRampToValueAtTime(.0001,n+i*.5+.48);o.start(n+i*.5);o.stop(n+i*.5+.5)})}catch(e){}
+}
+const AZ=new Audio('azan.mp3');AZ.preload='auto';
+function beep(){try{AZ.currentTime=0;AZ.play().catch(()=>{})}catch(e){}}
+function stopAz(){try{AZ.pause();AZ.currentTime=0}catch(e){}}
+document.addEventListener('pointerdown',()=>{AZ.muted=true;AZ.play().then(()=>{AZ.pause();AZ.currentTime=0;AZ.muted=false}).catch(()=>{AZ.muted=false})},{once:true});
+let T,Tn,Ty,day;
+const dk=()=>new Date(Date.now()+6*36e5).toISOString().slice(0,10);
+function render(){
+ const [lat,lng]=loc?[loc.lat,loc.lng]:CITIES[city];const now=new Date();
+ day=dk();Ty=times(new Date(now.getTime()-864e5),lat,lng);T=times(now,lat,lng);Tn=times(new Date(now.getTime()+864e5),lat,lng);
+ try{document.getElementById('date').textContent=now.toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Dhaka'})+' • '+new Intl.DateTimeFormat('bn-BD-u-ca-islamic',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Dhaka'}).format(now)}catch(e){}
+ const st=[T.fajr,T.dhuhr,T.asr,T.sunset,T.isha],en=[T.sunrise,T.asr,T.sunset,T.isha,Tn.fajr];
+ const L=document.getElementById('list');
+ L.innerHTML=NAMES.map((n,i)=>`<div class="row" data-i="${i}"><span>${n}</span><span class="t">${fmt(st[i])} <span>–</span> ${fmt(en[i])}</span><button class="bell ${adhan[i]?'on':''}" data-b="${i}" aria-label="${n} আজান">🔔</button></div>`).join('');
+ L.querySelectorAll('.bell').forEach(b=>b.onclick=()=>{const i=+b.dataset.b;adhan[i]=!adhan[i];store.set('adhan',adhan);b.classList.toggle('on',adhan[i]);});
+ sr.textContent='সূর্যোদয় '+fmt(T.sunrise);ss.textContent='সূর্যাস্ত '+fmt(T.sunset);
+ sehri.textContent=fmt(T.fajr);iftar.textContent=fmt(T.sunset);
+ const r=(a,b)=>fmt(a)+' – '+fmt(b),nl=Tn.fajr-T.sunset;
+ n1.textContent=r(T.sunrise+15*6e4,T.sunrise+45*6e4);n2.textContent=r(T.sunrise+60*6e4,T.dhuhr-6*6e4);n3.textContent=r(T.sunset+10*6e4,T.isha);n4.textContent=r(T.sunset+nl*2/3,Tn.fajr);
+ f1.textContent=fmt(T.sunrise)+' – '+fmt(T.sunrise+15*6e4);
+ f2.textContent=fmt(T.dhuhr-6*6e4)+' – '+fmt(T.dhuhr);
+ f3.textContent=fmt(T.sunset-15*6e4)+' – '+fmt(T.sunset);
+ pushSched(lat,lng);tick();
+}
+function pushSched(lat,lng){if(!window.Android)return;const out=[];for(let k=0;k<14;k++){const t=times(new Date(Date.now()+k*864e5),lat,lng);[t.fajr,t.dhuhr,t.asr,t.sunset,t.isha].forEach((ms,i)=>{if(adhan[i]&&ms>Date.now())out.push([ms,i])})}try{Android.schedule(JSON.stringify(out))}catch(e){}}
+function tick(){
+ const now=Date.now();
+ const st=[T.fajr,T.dhuhr,T.asr,T.sunset,T.isha],en=[T.sunrise,T.asr,T.sunset,T.isha,Tn.fajr];
+ let ni=st.findIndex(x=>x>now),nt=ni<0?Tn.fajr:st[ni];if(ni<0)ni=0;
+ document.getElementById('next').textContent=NAMES[ni];
+ const dx=new Date(now+6*36e5);document.getElementById('clk').textContent=bn([dx.getUTCHours(),dx.getUTCMinutes(),dx.getUTCSeconds()].map(n=>String(n).padStart(2,'0')).join(':'));
+ document.getElementById('nxt').textContent='— '+fmt(nt);
+ let cs,ce,cn=-1;
+ if(now<T.fajr){cs=Ty.isha;ce=T.fajr;cn=4}else{cn=st.findIndex((s,i)=>now>=s&&now<en[i]);if(cn>=0){cs=st[cn];ce=en[cn]}}
+ let rem,prog,lab;
+ if(cn>=0){rem=ce-now;prog=(now-cs)/(ce-cs);lab=NAMES[cn]+' শেষ হতে বাকি'}
+ else{const gs=[en[0],en[1],en[2],en[3]].filter(x=>x<=now).pop()||en[0];rem=nt-now;prog=(now-gs)/(nt-gs);lab=NAMES[ni]+' শুরু হতে বাকি'}
+ document.getElementById('cd').textContent=dur(Math.max(0,Math.floor(rem/1000)));
+ document.getElementById('cdl').textContent=lab;
+ document.getElementById('ring').setAttribute('stroke-dashoffset',(326.7*(1-Math.min(1,Math.max(0,prog)))).toFixed(1));
+ document.querySelectorAll('.row').forEach((r,i)=>r.classList.toggle('now',i===cn));
+ st.forEach((s,i)=>{const k=new Date().toDateString()+i;if(now>=s&&now<s+5000&&!fired[k]){fired[k]=1;if(adhan[i]&&!window.Android)beep()}});
+ const F=[[T.sunrise,T.sunrise+15*6e4,'সকাল'],[T.dhuhr-6*6e4,T.dhuhr,'দুপুর'],[T.sunset-15*6e4,T.sunset,'সন্ধ্যা']];
+ const fa=F.findIndex(f=>now>=f[0]&&now<f[1]);
+ [f1,f2,f3].forEach((el,i)=>el.parentElement.classList.toggle('now',i===fa));
+ const fe=document.getElementById('fb');
+ if(fa>=0){fe.className='fb warn';fe.textContent='⚠ এখন নিষিদ্ধ সময় ('+F[fa][2]+'): নামাজ পড়া নিষেধ। শেষ হতে বাকি '+dur(Math.floor((F[fa][1]-now)/1000))}
+ else{const nf=F.find(f=>f[0]>now)||[Tn.sunrise,0,'সকাল'];fe.className='fb';fe.textContent='পরবর্তী নিষিদ্ধ সময় ('+nf[2]+') শুরু হতে বাকি '+dur(Math.floor((nf[0]-now)/1000))}
+ if(dk()!==day)render();
+}
+function renderAdj(){document.getElementById('adjw').innerHTML=NAMES.map((n,i)=>`<div class="ar"><span>${n}</span><button data-a="${i}" data-d="-1" aria-label="${n} কমান">−</button><b style="min-width:56px;text-align:center">${adj[i]>0?'+':''}${bn(adj[i])} মিঃ</b><button data-a="${i}" data-d="1" aria-label="${n} বাড়ান">+</button></div>`).join('');
+ document.querySelectorAll('.ar button').forEach(b=>b.onclick=()=>{adj[+b.dataset.a]+=+b.dataset.d;store.set('adj',adj);renderAdj();render()})}
+document.getElementById('gps').onclick=()=>{const m=document.getElementById('gpsmsg');m.textContent='খুঁজছি…';if(!navigator.geolocation){m.textContent='এই ফোনে লোকেশন পাওয়া যাচ্ছে না';return}
+ navigator.geolocation.getCurrentPosition(p=>{loc={lat:p.coords.latitude,lng:p.coords.longitude};store.set('loc',loc);m.textContent='✓ আপনার অবস্থান অনুযায়ী সময়';render()},()=>{m.textContent='অনুমতি পাওয়া যায়নি'},{timeout:15000})};
+const tcv=document.getElementById('tcv');tcv.textContent=bn(tc);
+document.getElementById('tap').onclick=()=>{tc++;store.set('tc',tc);tcv.textContent=bn(tc);try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}};
+document.getElementById('tr').onclick=()=>{tc=0;store.set('tc',0);tcv.textContent=bn(0)};
+if(loc)document.getElementById('gpsmsg').textContent='✓ আপনার অবস্থান অনুযায়ী সময়';
+renderAdj();render();setInterval(tick,1000);
+</script>
+</body>
+</html>
